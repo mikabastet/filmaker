@@ -1,0 +1,307 @@
+/* Variables y reseteo */
+:root {
+    --bg-color: #000000;
+    --surface-color: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1a6; /* Gris estilo Apple */
+    --accent-glow: rgba(0, 102, 255, 0.15);
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Tipografía y Utilitarios */
+h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.01em; }
+.text-body { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1.5rem; font-weight: 400; }
+.large-text { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 500; color: var(--text-secondary); max-width: 800px; margin: 0 auto 2rem; }
+.text-center { text-align: center; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+.mt-2 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 2rem; }
+.pt-hero { padding-top: 15vh; }
+
+/* Resplandor Ambiental (Estilo futurista) */
+.ambient-glow {
+    position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+    width: 80vw; height: 50vh;
+    background: radial-gradient(ellipse at top, var(--accent-glow) 0%, transparent 70%);
+    z-index: -1; pointer-events: none;
+}
+.about-glow { background: radial-gradient(ellipse at right, var(--accent-glow) 0%, transparent 60%); left: auto; right: 0; transform: none; }
+
+/* Navegación */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 5%; position: fixed; top: 0; width: 100%;
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; letter-spacing: 1px; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+/* Hero Section */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+.hero-content { text-align: center; z-index: 2; }
+.hero h2 { color: var(--text-secondary); font-weight: 400; margin-top: 1rem; }
+
+/* Efecto de Escritura */
+.typewriter-container { display: inline-block; }
+.cursor { display: inline-block; width: 3px; background-color: white; animation: blink 1s step-end infinite; margin-left: 5px; vertical-align: text-bottom; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Botones y Enlaces */
+.btn-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--text-primary); text-decoration: none; font-size: 1.1rem;
+    padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease;
+}
+.btn-link:hover { border-bottom-color: var(--text-primary); gap: 12px; }
+.btn-subtle {
+    display: inline-block; padding: 12px 32px; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px; color: white; text-decoration: none; transition: all 0.3s ease; background: transparent;
+}
+.btn-subtle:hover { background: white; color: black; }
+
+/* Grid y Secciones */
+section { padding: 10vh 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.grid-masonry { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; align-items: start; }
+.section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.square-icon { width: 15px; height: 15px; background: white; }
+.square-icon::before { content: ''; display: block; width: 15px; height: 15px; background: white; transform: translate(-8px, -8px); }
+.section-desc { color: var(--text-secondary); max-width: 600px; margin-bottom: 3rem; }
+
+/* Imágenes y Efectos Hover */
+.img-wrapper { overflow: hidden; border-radius: 4px; background: var(--surface-color); position: relative; }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); display: block; filter: grayscale(20%); }
+.img-wrapper:hover img { transform: scale(1.05); filter: grayscale(0%); }
+/* --- NUEVOS ESTILOS PARA LA SECCIÓN BUSINESS --- */
+
+/* Efecto Hover: Leve aumento de tamaño y Brillo */
+.glow-hover {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+    border-radius: 4px; 
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.glow-hover:hover {
+    transform: scale(1.03); /* Se hace levemente más grande */
+    /* Brillo exterior sutil que se mezcla con el fondo oscuro */
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.12), 0 0 20px rgba(255, 255, 255, 0.05); 
+    z-index: 10;
+}
+
+.glow-hover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.4s ease, transform 0.4s ease;
+    filter: grayscale(30%); /* Un poco apagado inicialmente */
+}
+
+.glow-hover:hover img {
+    filter: grayscale(0%); /* Recupera todo su color al pasar el mouse */
+}
+
+/* Layout de la información de Business (Título a la izq, 2 textos a la der) */
+.business-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 Columnas */
+    gap: 3rem;
+    margin-top: 4rem; /* Separación con las fotos de arriba */
+    align-items: start;
+}
+
+.massive-text {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-top: 1rem;
+}
+
+.text-small {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* El icono de los cuadrados apilados de la referencia */
+.square-icon-large {
+    position: relative;
+    width: 35px;
+    height: 35px;
+}
+
+.square-1 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    background: white;
+}
+
+.square-2 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: white;
+}
+
+/* Adaptabilidad para móviles */
+@media (max-width: 900px) {
+    .business-info-grid {
+        grid-template-columns: 1fr; /* Pasa a 1 sola columna en pantallas pequeñas */
+        gap: 1.5rem;
+    }
+}
+
+
+/* --- ESTILOS PARA LA SECCIÓN "EXPLORA MI VISIÓN" --- */
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: 0 2rem;
+}
+
+/* Tarjeta estilo vertical/retrato */
+.vision-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4; /* Proporción elegante */
+    background: var(--surface-color);
+}
+
+.vision-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) brightness(0.8);
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+/* Oscurecimiento en la parte inferior para leer el texto */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 2rem 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+.card-overlay h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+    transform: translateY(10px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Interacciones Hover en las tarjetas */
+.vision-card:hover img {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.05);
+}
+
+.vision-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.vision-card:hover .card-overlay h3 {
+    transform: translateY(0); /* El texto sube sutilmente */
+}
+
+/* Clase para bajar la tarjeta del medio y hacer el diseño asimétrico */
+.offset-card {
+    margin-top: 4rem;
+}
+
+/* Animaciones de Levitación (Antigravity independientes) para que parezca vivo */
+.float-slow-1 { animation: floatImage 7s ease-in-out infinite; }
+.float-slow-2 { animation: floatImage 9s ease-in-out infinite reverse; }
+.float-slow-3 { animation: floatImage 8s ease-in-out infinite 1s; }
+
+@keyframes floatImage {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Adaptabilidad para móviles y tablets */
+@media (max-width: 900px) {
+    .vision-grid {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+        padding: 0;
+    }
+    .offset-card {
+        margin-top: 0; /* Quitamos el salto asimétrico en móviles */
+    }
+    .vision-card {
+        aspect-ratio: 16 / 9; /* Tarjetas apaisadas en el teléfono */
+    }
+}
+
+/* About Me Split */
+.split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.portrait-wrapper { position: relative; width: 80%; margin: 0 auto; }
+.portrait-wrapper img { width: 100%; border-radius: 2px; filter: grayscale(20%); }
+.pos-top-left { position: absolute; top: -20px; left: -20px; }
+.pos-bottom-right { position: absolute; bottom: -20px; right: -20px; }
+
+/* Footer */
+.footer { background: var(--surface-color); padding: 5rem 0 3rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3rem; }
+.footer-right a { color: var(--text-primary); text-decoration: none; }
+.footer-right p { margin-bottom: 0.5rem; color: var(--text-secondary); }
+
+/* Animaciones Reveal (Scroll) */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* Animaciones Antigravity (Flotantes) */
+.float-1 { animation: antigravity 6s ease-in-out infinite alternate; }
+.float-2 { animation: antigravity 8s ease-in-out infinite alternate-reverse; }
+.floating-squares { position: absolute; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.1); z-index: 1; }
+.floating-squares.float-1 { top: 30%; left: 15%; }
+.floating-squares.float-2 { bottom: 30%; right: 15%; width: 60px; height: 60px; }
+
+@keyframes antigravity {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-30px) rotate(5deg); }
+}
+
+@media (max-width: 768px) {
+    .split-section { grid-template-columns: 1fr; }
+    h1 { font-size: 3rem; }
+    .nav-links { display: none; /* En producción añadirías un menú hamburguesa aquí */ }
+}
